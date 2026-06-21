@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SETEP - Multimedia & Pharaonic Creative Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تعريف الألوان الأساسية: طابع فرعوني بألوان البيج الفاتح والبني مع لمسة ذهبية ملائمة */
+        :root {
+            --light-beige: #f4ebd0;     /* بيج فاتح ملكي */
+            --egyptian-brown: #5d4037;   /* بني فرعوني دافئ */
+            --dark-brown: #3e2723;       /* بني داكن جداً */
+            --pharaoh-gold: #d4af37;     /* ذهبي فرعوني */
+            --whatsapp-green: #25D366;
+            --dark-text: #2d1f10;        /* نص دافئ ومتناسق */
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #faf6eb; /* درجة بيج ناعمة جداً للخلفية */
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-image: radial-gradient(rgba(93, 64, 55, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* --- الهيدر وناش الهيدر (Navbar) --- */
+        header {
+            background-color: var(--dark-brown);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--pharaoh-gold);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: var(--light-beige);
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .logo span {
+            color: var(--pharaoh-gold);
+        }
+
+        .nav-links-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--light-beige);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--pharaoh-gold);
+        }
+
+        /* زر الواتساب في الناف بار */
+        .nav-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: var(--white) !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .nav-whatsapp:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
+        /* --- حاوية الصفحات الأساسية --- */
+        .container {
+            max-width: 1200px;
+            margin: 110px auto 40px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 230px);
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active-page {
+            display: block;
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- الصفحة الرئيسية (Home) --- */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, var(--dark-brown), var(--egyptian-brown));
+            color: var(--light-beige);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 2px solid var(--pharaoh-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* لمسة زخرفة فرعونية */
+        .hero::before {
+            content: '▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲';
+            position: absolute;
+            top: 5px;
+            left: 0;
+            width: 100%;
+            font-size: 10px;
+            color: rgba(212, 175, 55, 0.3);
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+            color: var(--pharaoh-gold);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto;
+            color: #ebdcb9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 35px;
+            position: relative;
+            color: var(--dark-brown);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--pharaoh-gold);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* شبكة التخصصات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(93, 64, 55, 0.08);
+            text-align: center;
+            border: 1px solid var(--light-beige);
+            border-bottom: 4px solid var(--egyptian-brown);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--pharaoh-gold);
+            box-shadow: 0 10px 20px rgba(93, 64, 55, 0.15);
+        }
+
+        .service-card i {
+            font-size: 42px;
+            color: var(--pharaoh-gold);
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+        }
+
+        /* روابط التواصل بالرئيسية */
+        .home-socials {
+            text-align: center;
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(93, 64, 55, 0.08);
+            border: 1px solid var(--light-beige);
+        }
+
+        .home-socials h3 {
+            margin-bottom: 25px;
+            color: var(--dark-brown);
+        }
+
+        .social-icons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .social-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+
+        .fb { background-color: #1877F2; }
+        .insta { background-color: #E1306C; }
+        .be { background-color: #0057ff; }
+        .tt { background-color: #000000; }
+        .wa { background-color: var(--whatsapp-green); }
+
+        /* --- صفحة المشاريع (Projects) --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(93, 64, 55, 0.08);
+            border: 1px solid var(--light-beige);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pharaoh-gold);
+        }
+
+        .project-img-placeholder {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-brown);
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--light-beige), #e9dec2);
+            border-bottom: 2px solid var(--pharaoh-gold);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--egyptian-brown);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .project-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .project-info p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* --- صفحة التواصل (Contact) --- */
+        .contact-wrapper {
+            background-color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(93, 64, 55, 0.08);
+            text-align: center;
+            border: 1px solid var(--light-beige);
+        }
+
+        .contact-item {
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 32px;
+            color: var(--pharaoh-gold);
+            margin-bottom: 10px;
+        }
+
+        /* --- الفوتر (Footer) --- */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--light-beige);
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 3px solid var(--pharaoh-gold);
+        }
+
+        footer p {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- الزر العائم للواتساب في أسفل الصفحة على اليسار --- */
+        .whatsapp-floating {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-floating:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: #20ba5a;
+        }
+
+        /* --- شاشات الهواتف والمتجاوب (Media Queries) --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .nav-links-wrapper {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .container {
+                margin-top: 190px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .whatsapp-floating {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">SETEP<span>.</span></div>
+            <div class="nav-links-wrapper">
+                <ul class="nav-links">
+                    <li><a onclick="switchPage('home')" id="link-home" class="active">الرئيسية</a></li>
+                    <li><a onclick="switchPage('projects')" id="link-projects">المشاريع</a></li>
+                    <li><a onclick="switchPage('contact')" id="link-contact">التواصل</a></li>
+                </ul>
+                <a href="https://wa.me/20123456789" target="_blank" class="nav-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> تواصل معنا
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section id="page-home" class="page-section active-page">
+            <div class="hero">
+                <h1>فريق SETEP الإبداعي</h1>
+                <p>نجمع بين أصالة وعراقة الفن الفرعوني وحداثة الوسائط المتعددة (Multimedia) لنقدم حلولاً رقمية وهوية بصرية مبتكرة تجمع بين العراقة والتميز.</p>
+            </div>
+
+            <h2 class="section-title">تخصصاتنا الإبداعية</h2>
+            
+            <div class="services-grid">
+                <div class="service-card"><i class="fa-solid fa-pen-nib"></i><h3>التصميم الإبداعي</h3></div>
+                <div class="service-card"><i class="fa-solid fa-id-card"></i><h3>الهوية البصرية</h3></div>
+                <div class="service-card"><i class="fa-solid fa-clapperboard"></i><h3>إنتاج الفيديو</h3></div>
+                <div class="service-card"><i class="fa-solid fa-pen-to-square"></i><h3>صناعة المحتوى</h3></div>
+                <div class="service-card"><i class="fa-solid fa-code"></i><h3>تطوير المواقع</h3></div>
+                <div class="service-card"><i class="fa-solid fa-video"></i><h3>الموشن جرافيك</h3></div>
+                <div class="service-card"><i class="fa-solid fa-cubes"></i><h3>حلول رقمية متكاملة</h3></div>
+            </div>
+
+            <div class="home-socials">
+                <h3>تواصل معنا مباشرة عبر المنصات</h3>
+                <div class="social-icons-wrapper">
+                    <a href="#" class="social-btn fb"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn insta"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn be"><i class="fa-brands fa-behance"></i></a>
+                    <a href="#" class="social-btn tt"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://wa.me/20123456789" target="_blank" class="social-btn wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-projects" class="page-section">
+            <h2 class="section-title">معرض مشاريعنا الإبداعية</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img-placeholder">معاينة تصميم الهوية الفرعونية</div>
+                    <div class="project-info">
+                        <span class="project-tag">هوية بصرية</span>
+                        <h3>مشروع تصميم هوية SETEP Brand</h3>
+                        <p>تطوير المفهوم البصري الكامل والشعار الخاص بالفريق بجودة واحترافية ممزوجة بعبق التاريخ.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-placeholder">معاينة الفيديو الإعلاني</div>
+                    <div class="project-info">
+                        <span class="project-tag">إنتاج فيديو</span>
+                        <h3>فيديو موشن جرافيك حضاري</h3>
+                        <p>إنتاج وصناعة محتوى مرئي متحرك يسرد الخدمات الرقمية المتكاملة بلمسة عصرية.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-placeholder">معاينة الموقع الإلكتروني</div>
+                    <div class="project-info">
+                        <span class="project-tag">تطوير مواقع</span>
+                        <h3>تطوير منصة ويب تفاعلية ملكية</h3>
+                        <p>بناء وتصميم موقع متكامل متجاوب مع الهواتف الذكية وتجربة مستخدم مميزة بألوان متناسقة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contact" class="page-section">
+            <h2 class="section-title">مجلس التواصل</h2>
+            <div class="contact-wrapper">
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>info@setep-team.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <h3>رقم الهاتف</h3>
+                    <p>+20 123 456 789</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <a href="https://wa.me/20123456789" class="whatsapp-floating" target="_blank" title="تواصل معنا عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 لتيم SETEP</p>
+        <div class="social-icons-wrapper">
+            <a href="#" class="social-btn fb"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn insta"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn be"><i class="fa-brands fa-behance"></i></a>
+            <a href="#" class="social-btn tt"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/20123456789" target="_blank" class="social-btn wa"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function switchPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => { section.classList.remove('active-page'); });
+
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => { link.classList.remove('active'); });
+
+            document.getElementById('page-' + pageId).classList.add('active-page');
+            const targetLink = document.getElementById('link-' + pageId);
+            if(targetLink) targetLink.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
